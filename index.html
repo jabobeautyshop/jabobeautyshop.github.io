@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta property="og:title" content="JABO Beauty Shop · Catálogo"><meta property="og:description" content="Bath & Body Works originales y billeteras de marca en Miami. Escríbenos para ordenar."><meta property="og:image" content="https://jabobeautyshop.github.io/thumb.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="logo.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo JABO Beauty Shop</title><link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: soft boutique lookbook, warm and simple for clients
+   IDEA: the JABO pink gift box opened: logo on the lid, products laid out like a shop shelf
+   PICTURE: the product photo grid itself, large photos
+   COLOUR and TYPE: blush #fdecef, ink #2a2224, rose #a4506a, gold spark #c9a25a; Cormorant Garamond like the logo + Jost
+   LAYOUT: centred logo band, sticky filter bar, photo grid, floating "Mi pedido" */
+:root{color-scheme:light dark;--bg:light-dark(#fffafb,#171214);--ink:light-dark(#2a2224,#f6e9ec);--mute:light-dark(#7a6a6e,#bba9ae);--blush:light-dark(#fdecef,#2a1d21);--rose:light-dark(#a4506a,#f0b6c4);--line:light-dark(#f2dde2,#33262a);--card:light-dark(#ffffff,#1f181a);--gold:#c9a25a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.lid{background:var(--blush);text-align:center;border-bottom:1px solid var(--line)}
+header img{height:clamp(150px,22vw,210px);width:auto;display:block;margin:0 auto}
+:root[data-theme=dark] header img{filter:invert(1) hue-rotate(180deg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header img{filter:invert(1) hue-rotate(180deg)}}
+header p{margin:10px auto 0;max-width:46ch;color:var(--mute);font-size:16px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:grid;gap:10px}
+input[type=search]{width:100%;font:16px Jost,sans-serif;min-height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Jost,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+h2{font:600 clamp(28px,4vw,38px)/1.05 "Cormorant Garamond",serif;margin:28px 0 14px;display:flex;align-items:baseline;gap:10px}
+h2 small{font:400 14px Jost,sans-serif;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:4/5;background:var(--blush);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.tag{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.88);color:#2a2224;font-size:12px;padding:3px 10px;border-radius:999px}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
+.ln{font-size:12px;color:var(--mute);letter-spacing:.02em}
+.ti{font:600 21px/1.1 "Cormorant Garamond",serif}
+.pd{font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px}
+.pr{font:500 18px Jost,sans-serif;color:var(--rose);white-space:nowrap}
+.add{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--rose);background:none;color:var(--rose);font-size:14px;cursor:pointer;white-space:nowrap}
+.add.on{background:var(--rose);color:var(--bg)}
+.card.so .ph img{filter:grayscale(.75);opacity:.55}.sob{position:absolute;right:10px;top:10px;background:#2a2224;color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}.sot{font-size:14px;font-weight:600;color:var(--mute,#8a7f82);white-space:nowrap}
+.empty{text-align:center;color:var(--mute);padding:40px 0}
+.fab{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:8;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:500 16px Jost,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
+.fab[hidden]{display:none}
+dialog{border:0;border-radius:18px;padding:0;background:var(--bg);color:var(--ink);width:min(520px,94vw);max-height:86vh}
+dialog::backdrop{background:rgba(30,20,24,.6)}
+.dl{padding:20px;display:grid;gap:12px}
+.dl h3{margin:0;font:600 26px "Cormorant Garamond",serif}
+.ol{display:grid;gap:8px;max-height:46vh;overflow:auto}
+.oi{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px;font-size:15px}
+.qt{display:flex;align-items:center;gap:4px}.qt button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.tot{display:flex;justify-content:space-between;font-weight:500;font-size:17px}
+.btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.btns button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;cursor:pointer}
+.btns .pri{background:var(--rose);color:var(--bg);border-color:var(--rose)}
+#big img{display:block;max-width:94vw;max-height:84vh}
+#big{width:auto;max-width:96vw;background:#000}
+.note{font-size:13px;color:var(--mute);margin:0}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#2a2224;color:#fbe3e8;padding:10px 16px;border-radius:12px;font-size:14px;z-index:9;max-width:90vw}.toast:empty{display:none}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:32px 16px 100px}
+.spark{color:var(--gold)}
+/* edición (solo dueña) */
+.edit .ph::after{content:"";position:absolute;inset:0;border:3px dashed var(--rose);border-radius:0;pointer-events:none}
+.etools{display:none;position:absolute;left:8px;right:8px;bottom:8px;gap:6px}
+.edit .etools{display:flex}
+.etools label,.etools button{flex:1;min-height:38px;border-radius:999px;border:0;background:rgba(255,255,255,.94);color:#2a2224;font:500 13px Jost,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.etools input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ebar{display:none;background:var(--rose);color:var(--bg);text-align:center;padding:8px 16px;font-size:14px}
+.edit .ebar{display:block}
+@media(prefers-reduced-motion:no-preference){.card{animation:up .4s ease both}@keyframes up{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<div class="ebar" id="ebar">Modo edición de fotos: toca «Cambiar foto» en cualquier producto. <span id="estate"></span></div>
+<header class="band lid"><div class="wrap">
+  <img src="logo.png" alt="JABO Beauty Shop – Just A Beauty Obsession">
+  <p>Fragancias, cremas y regalos de Bath &amp; Body Works, y billeteras de marca. Productos originales y disponibles ahora.</p>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <input type="search" id="q" placeholder="Buscar aroma o producto… (ej. vanilla, mist, regalo)" aria-label="Buscar producto" autocomplete="off">
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo"></div>
+</div></div>
+
+<main class="band" style="padding-top:8px"><div class="wrap" id="list"></div></main>
+<footer><span class="spark">✦</span> Precios en dólares, sin impuestos. Disponibilidad sujeta a existencias.<br>JABO Beauty Shop · Just A Beauty Obsession</footer>
+
+<button class="fab" id="fab" hidden type="button"></button>
+<p class="toast" id="toast" aria-live="polite"></p>
+
+<dialog id="order"><div class="dl">
+  <h3>Mi pedido</h3>
+  <div class="ol" id="ol"></div>
+  <div class="tot"><span>Total</span><span id="tot"></span></div>
+  <p class="note">Copia tu pedido y envíanoslo por mensaje.</p>
+  <div class="btns"><button type="button" id="clr">Vaciar</button><button type="button" id="cls">Seguir viendo</button><button type="button" class="pri" id="cpy">Copiar pedido</button></div>
+</div></dialog>
+<dialog id="big"><img id="bigImg" alt=""></dialog>
+
+<script>
+{
+let DATA=[{"id": "bbw-eds", "t": "Mini Mist Discovery Set", "l": "Everyday Luxuries", "p": "8 minis: Orchid Effect, Pink Obsessed, Amber Era, All Eyes on Her, Trace of Blue, Worth Wanting, Viva Vanilla y Midnight Addiction", "s": "", "c": "Set de regalo", "pr": 50, "img": "img/n-bbw-eds.jpg", "ag": false}, {"id": "bbw-stars", "t": "In the Stars", "l": "", "p": "Gift box con Fine Fragrance Mist y productos de la colección", "s": "", "c": "Set de regalo", "pr": 20, "img": "img/n-bbw-stars.jpg", "ag": false}, {"id": "bbw-wvs", "t": "Warm Vanilla Sugar", "l": "", "p": "Gift box: Fine Fragrance Mist 2.5 oz + Body Cream 2.5 oz + Body Wash 3 oz", "s": "", "c": "Set de regalo", "pr": 20, "img": "img/n-bbw-warmvanilla.jpg", "ag": false}, {"id": "bbw-ocean", "t": "Ocean", "l": "The Men's Shop", "p": "Gift box: Hydration Cream 70 g + Body Wash + PocketBac", "s": "", "c": "Set de regalo", "pr": 16, "img": "img/n-bbw-ocean.jpg", "ag": false}, {"id": "bbw-platinum", "t": "Platinum", "l": "", "p": "\"Your Moment to Shine\" Gift box: Fine Fragrance Mist + Body Cream 2.5 oz + PocketBac", "s": "", "c": "Set de regalo", "pr": 16, "img": "img/n-bbw-platinum.jpg", "ag": false}, {"id": "bbw-mahogany", "t": "Mahogany Teakwood", "l": "The Men's Shop", "p": "Gift box: Fragrance Mist + Body Cream 70 g + PocketBac", "s": "", "c": "Set de regalo", "pr": 16, "img": "img/n-bbw-mahogany.jpg", "ag": false}, {"id": "bbw-sweetpea", "t": "Sweet Pea", "l": "", "p": "\"Feliz Navidad\" Gift box: Fine Fragrance Mist + Body Cream 2.5 oz + PocketBac Champagne Toast", "s": "", "c": "Set de regalo", "pr": 16, "img": "img/n-bbw-sweetpea.jpg", "ag": false}, {"id": "bbw-champagne", "t": "Champagne Toast", "l": "", "p": "\"A Little Sparkle\" Gift box: Fine Fragrance Mist + Body Cream 70 g + PocketBac", "s": "", "c": "Set de regalo", "pr": 16, "img": "img/n-bbw-champagne.jpg", "ag": false}, {"id": "bbw-atw-wash", "t": "A Thousand Wishes", "l": "", "p": "Moisturizing Body Wash", "s": "16 fl oz", "c": "Body wash", "pr": 19, "img": "img/n-bbw-atw-wash.jpg", "ag": false}, {"id": "bbw-its-wash", "t": "In the Stars", "l": "", "p": "Body Wash", "s": "10 fl oz", "c": "Body wash", "pr": 17, "img": "img/n-bbw-its-wash.jpg", "ag": false}, {"id": "bbw-amber-era", "t": "Amber Era", "l": "Everyday Luxuries", "p": "Fine Fragrance Mist", "s": "8 fl oz", "c": "Fragrance mist", "pr": 19, "img": "img/n-bbw-amber-era.jpg", "ag": false}, {"id": "bbw-amber-era-cream", "t": "Amber Era", "l": "Everyday Luxuries", "p": "Ultimate Hydration Body Cream", "s": "8 oz", "c": "Body cream", "pr": 18, "img": "img/n-bbw-amber-era-cream.jpg", "ag": false}, {"id": "bbw-touch-gold-mist", "t": "Touch of Gold", "l": "", "p": "Fine Fragrance Mist", "s": "8 fl oz", "c": "Fragrance mist", "pr": 18, "img": "img/n-bbw-touch-gold-mist.jpg", "ag": false}, {"id": "bbw-touch-gold-cream", "t": "Touch of Gold", "l": "", "p": "Ultimate Hydration Body Cream", "s": "8 oz", "c": "Body cream", "pr": 19, "img": "img/n-bbw-touch-gold-cream.jpg", "ag": false}, {"id": "bbw-midnight-mist", "t": "Midnight Addiction", "l": "Everyday Luxuries", "p": "Fine Fragrance Mist", "s": "8 fl oz", "c": "Fragrance mist", "pr": 19, "img": "img/n-bbw-midnight-mist.jpg", "ag": false}, {"id": "bbw-midnight-cream", "t": "Midnight Addiction", "l": "Everyday Luxuries", "p": "Ultimate Hydration Body Cream", "s": "8 oz", "c": "Body cream", "pr": 18, "img": "img/n-bbw-midnight-cream.jpg", "ag": false}, {"id": "bbw-roses-mist", "t": "Covered in Roses", "l": "", "p": "Fine Fragrance Mist", "s": "8 fl oz", "c": "Fragrance mist", "pr": 18, "img": "img/n-bbw-roses-mist.jpg", "ag": false}, {"id": "bbw-roses-cream", "t": "Covered in Roses", "l": "", "p": "Ultimate Hydration Body Cream", "s": "8 oz", "c": "Body cream", "pr": 19, "img": "img/n-bbw-roses-cream.jpg", "ag": false}, {"id": "bbw-orchid-cream", "t": "Orchid Effect", "l": "Everyday Luxuries", "p": "Ultimate Hydration Body Cream", "s": "8 oz", "c": "Body cream", "pr": 18, "img": "img/n-bbw-orchid-cream.jpg", "ag": false}, {"id": "bbw-orchid-mist", "t": "Orchid Effect", "l": "Everyday Luxuries", "p": "Fine Fragrance Mist", "s": "8 fl oz", "c": "Fragrance mist", "pr": 19, "img": "img/n-bbw-orchid-mist.jpg", "ag": false}, {"id": "bbw-blue-mist", "t": "Trace of Blue", "l": "Everyday Luxuries", "p": "Fine Fragrance Mist", "s": "8 fl oz", "c": "Fragrance mist", "pr": 19, "img": "img/n-bbw-blue-mist.jpg", "ag": false}, {"id": "bbw-blue-cream", "t": "Trace of Blue", "l": "Everyday Luxuries", "p": "Ultimate Hydration Body Cream", "s": "8 oz", "c": "Body cream", "pr": 18, "img": "img/n-bbw-blue-cream.jpg", "ag": false}, {"id": "bbw-moonlit-cream", "t": "Moonlit Goddess", "l": "", "p": "Ultimate Hydration Body Cream", "s": "8 oz", "c": "Body cream", "pr": 18, "img": "img/n-bbw-moonlit-cream.jpg", "ag": false}, {"id": "bbw-moonlit-mist", "t": "Moonlit Goddess", "l": "", "p": "Fine Fragrance Mist", "s": "8 fl oz", "c": "Fragrance mist", "pr": 18, "img": "img/n-bbw-moonlit-mist.jpg", "ag": false}, {"id": "bbw-its-mist", "t": "In the Stars", "l": "", "p": "Fine Fragrance Mist", "s": "8 fl oz", "c": "Fragrance mist", "pr": 18, "img": "img/n-bbw-its-mist.jpg", "ag": false}, {"id": "bbw-its-cream", "t": "In the Stars", "l": "", "p": "Ultimate Hydration Body Cream", "s": "8 oz", "c": "Body cream", "pr": 18, "img": "img/n-bbw-its-cream.jpg", "ag": false}, {"id": "bbw-worth-mist", "t": "Worth Wanting", "l": "Everyday Luxuries", "p": "Fine Fragrance Mist", "s": "8 fl oz", "c": "Fragrance mist", "pr": 19, "img": "img/n-bbw-worth-mist.jpg", "ag": false}, {"id": "bbw-worth-cream", "t": "Worth Wanting", "l": "Everyday Luxuries", "p": "Ultimate Hydration Body Cream", "s": "8 oz", "c": "Body cream", "pr": 18, "img": "img/n-bbw-worth-cream.jpg", "ag": false}, {"id": "bbw-aeoh-mist", "t": "All Eyes on Her", "l": "Everyday Luxuries", "p": "Fine Fragrance Mist", "s": "8 fl oz", "c": "Fragrance mist", "pr": 19, "img": "img/n-bbw-aeoh-mist.jpg", "ag": false}, {"id": "bbw-aeoh-cream", "t": "All Eyes on Her", "l": "Everyday Luxuries", "p": "Ultimate Hydration Body Cream", "s": "8 oz", "c": "Body cream", "pr": 18, "img": "img/n-bbw-aeoh-cream.jpg", "ag": false}, {"id": "bbw-platinum-mist", "t": "Platinum", "l": "", "p": "Fine Fragrance Mist", "s": "8 fl oz", "c": "Fragrance mist", "pr": 19, "img": "img/n-bbw-platinum-mist.jpg", "ag": false}, {"id": "bbw-platinum-cream", "t": "Platinum", "l": "", "p": "Ultimate Hydration Body Cream", "s": "8 oz", "c": "Body cream", "pr": 18, "img": "img/n-bbw-platinum-cream.jpg", "ag": false}, {"id": "bbw-purewonder-mist", "t": "Pure Wonder", "l": "", "p": "Fine Fragrance Mist", "s": "8 fl oz", "c": "Fragrance mist", "pr": 18, "img": "img/n-bbw-purewonder-mist.jpg", "ag": false}, {"id": "bbw-purewonder-cream", "t": "Pure Wonder", "l": "", "p": "Ultimate Hydration Body Cream", "s": "8 oz", "c": "Body cream", "pr": 18, "img": "img/n-bbw-purewonder-cream.jpg", "ag": false}, {"id": "bbw-ifyoumusk-cream", "t": "If You Musk", "l": "Everyday Luxuries", "p": "Ultimate Hydration Body Cream", "s": "8 oz", "c": "Body cream", "pr": 18, "img": "img/n-bbw-ifyoumusk-cream.jpg", "ag": false}, {"id": "bbw-ifyoumusk-mist", "t": "If You Musk", "l": "Everyday Luxuries", "p": "Fine Fragrance Mist", "s": "8 fl oz", "c": "Fragrance mist", "pr": 19, "img": "img/n-bbw-ifyoumusk-mist.jpg", "ag": false}, {"id": "bbw-snowcash-mist", "t": "Snowflakes & Cashmere", "l": "", "p": "Fine Fragrance Mist", "s": "8 fl oz", "c": "Fragrance mist", "pr": 18, "img": "img/n-bbw-snowcash-mist.jpg", "ag": false}, {"id": "bbw-snowcash-cream", "t": "Snowflakes & Cashmere", "l": "", "p": "Ultimate Hydration Body Cream", "s": "8 oz", "c": "Body cream", "pr": 18, "img": "img/n-bbw-snowcash-cream.jpg", "ag": false}, {"id": "bbw-pinkobs-mist", "t": "Pink Obsessed", "l": "Everyday Luxuries", "p": "Fine Fragrance Mist", "s": "8 fl oz", "c": "Fragrance mist", "pr": 19, "img": "img/n-bbw-pinkobs-mist.jpg", "ag": false}, {"id": "bbw-pinkobs-cream", "t": "Pink Obsessed", "l": "Everyday Luxuries", "p": "Ultimate Hydration Body Cream", "s": "8 oz", "c": "Body cream", "pr": 18, "img": "img/n-bbw-pinkobs-cream.jpg", "ag": false}, {"id": "bbw-vivavanilla-mist", "t": "Viva Vanilla", "l": "Everyday Luxuries", "p": "Fine Fragrance Mist", "s": "8 fl oz", "c": "Fragrance mist", "pr": 19, "img": "img/n-bbw-vivavanilla-mist.jpg", "ag": false}, {"id": "bbw-vivavanilla-cream", "t": "Viva Vanilla", "l": "Everyday Luxuries", "p": "Ultimate Hydration Body Cream", "s": "8 oz", "c": "Body cream", "pr": 18, "img": "img/n-bbw-vivavanilla-cream.jpg", "ag": false}, {"id": "bbw-atwgranted-mist", "t": "A Thousand Wishes Granted", "l": "", "p": "Fine Fragrance Mist", "s": "8 fl oz", "c": "Fragrance mist", "pr": 19, "img": "img/n-bbw-atwgranted-mist.jpg", "ag": false}, {"id": "bbw-vcflurries-cream", "t": "Vanilla Cocoa Flurries", "l": "", "p": "Ultimate Hydration Body Cream", "s": "8 oz", "c": "Body cream", "pr": 18, "img": "img/n-bbw-vcflurries-cream.jpg", "ag": false}, {"id": "bbw-midrouge-cream", "t": "Midnight Rouge", "l": "", "p": "Ultimate Hydration Body Cream", "s": "8 oz", "c": "Body cream", "pr": 18, "img": "img/n-bbw-midrouge-cream.jpg", "ag": false}, {"id": "bbw-midrouge-mist", "t": "Midnight Rouge", "l": "", "p": "Fine Fragrance Mist", "s": "8 fl oz", "c": "Fragrance mist", "pr": 19, "img": "img/n-bbw-midrouge-mist.jpg", "ag": false}, {"id": "bbw-noir-spray", "t": "Noir", "l": "The Men's Shop", "p": "Deodorizing Body Spray", "s": "3.7 oz", "c": "Body spray", "pr": 17, "img": "img/n-bbw-noir-spray.jpg", "ag": false}, {"id": "bbw-vnoir-spray", "t": "Vanilla Noir", "l": "The Men's Shop", "p": "Deodorizing Body Spray", "s": "3.7 oz", "c": "Body spray", "pr": 17, "img": "img/n-bbw-vnoir-spray.jpg", "ag": false}, {"id": "bbw-graphite-spray", "t": "Graphite", "l": "The Men's Shop", "p": "Deodorizing Body Spray", "s": "3.7 oz", "c": "Body spray", "pr": 17, "img": "img/n-bbw-graphite-spray.jpg", "ag": false}, {"id": "bbw-legacy-spray", "t": "Lasting Legacy", "l": "The Men's Shop", "p": "Deodorizing Body Spray", "s": "3.7 oz", "c": "Body spray", "pr": 17, "img": "img/n-bbw-legacy-spray.jpg", "ag": false}, {"id": "bbw-ocean-spray", "t": "Ocean", "l": "The Men's Shop", "p": "Deodorizing Body Spray", "s": "3.7 oz", "c": "Body spray", "pr": 17, "img": "img/n-bbw-ocean-spray.jpg", "ag": false}, {"id": "bbw-football-spray", "t": "Football Season", "l": "The Men's Shop", "p": "Deodorizing Body Spray", "s": "3.7 oz", "c": "Body spray", "pr": 17, "img": "img/n-bbw-football-spray.jpg", "ag": false}, {"id": "bbw-mahogany-spray", "t": "Mahogany Teakwood", "l": "The Men's Shop", "p": "Deodorizing Body Spray", "s": "3.7 oz", "c": "Body spray", "pr": 17, "img": "img/n-bbw-mahogany-spray.jpg", "ag": false}, {"id": "bbw-whiskey-spray", "t": "Whiskey Reserve", "l": "The Men's Shop", "p": "Deodorizing Body Spray", "s": "3.7 oz", "c": "Body spray", "pr": 17, "img": "img/n-bbw-whiskey-spray.jpg", "ag": false}, {"id": "bbw-afterdark-spray", "t": "After Dark", "l": "The Men's Shop", "p": "Deodorizing Body Spray", "s": "3.7 oz", "c": "Body spray", "pr": 17, "img": "img/n-bbw-afterdark-spray.jpg", "ag": false}, {"id": "bbw-atw-cream", "t": "A Thousand Wishes", "l": "", "p": "Ultimate Hydration Body Cream", "s": "8 oz", "c": "Body cream", "pr": 18, "img": "img/n-bbw-atw-cream.jpg", "ag": false}, {"id": "bbw-atw-lotion", "t": "A Thousand Wishes", "l": "", "p": "Body Lotion", "s": "10 fl oz", "c": "Body lotion", "pr": 18, "img": "img/n-bbw-atw-lotion.jpg", "ag": false}, {"id": "bbw-atw-mist", "t": "A Thousand Wishes", "l": "", "p": "Fine Fragrance Mist", "s": "8 fl oz", "c": "Fragrance mist", "pr": 19, "img": "img/n-bbw-atw-mist.jpg", "ag": false}, {"id": "bbw-atwgranted-cream", "t": "A Thousand Wishes Granted", "l": "", "p": "Ultimate Hydration Body Cream", "s": "8 oz", "c": "Body cream", "pr": 18, "img": "img/n-bbw-atwgranted-cream.jpg", "ag": false}, {"id": "bbw-atwgranted-lotion", "t": "A Thousand Wishes Granted", "l": "", "p": "Body Lotion", "s": "10 fl oz", "c": "Body lotion", "pr": 18, "img": "img/n-bbw-atwgranted-lotion.jpg", "ag": false}, {"id": "bbw-bourbon-spray", "t": "Bourbon", "l": "The Men's Shop", "p": "Deodorizing Body Spray", "s": "3.7 oz", "c": "Body spray", "pr": 17, "img": "img/n-bbw-bourbon-spray.jpg", "ag": false}, {"id": "bbw-cognac-spray", "t": "Crafted Cognac", "l": "The Men's Shop", "p": "Deodorizing Body Spray", "s": "3.7 oz", "c": "Body spray", "pr": 17, "img": "img/n-bbw-cognac-spray.jpg", "ag": false}, {"id": "bbw-freshwater-spray", "t": "Freshwater", "l": "The Men's Shop", "p": "Deodorizing Body Spray", "s": "3.7 oz", "c": "Body spray", "pr": 17, "img": "img/n-bbw-freshwater-spray.jpg", "ag": false}, {"id": "imx4dnao3ed5z", "t": "Timberland", "l": "", "p": "Passcase Wallet · cuero genuino premium", "s": "Negro", "c": "Billetera", "pr": 55, "img": "img/w-timberland.jpg", "ag": false}, {"id": "imx4e3k6v2b2j", "t": "Calvin Klein", "l": "", "p": "Card Case Wallet · cuero", "s": "Gris", "c": "Billetera", "pr": 55, "img": "img/w-ck.jpg", "ag": false}, {"id": "imx4e3lorlhif", "t": "DKNY", "l": "", "p": "L-Fold Wallet · cuero genuino, protección RFID", "s": "Marrón", "c": "Billetera", "pr": 48, "img": "img/w-dkny.jpg", "ag": false}, {"id": "imx4e3n3wvk7r", "t": "Perry Ellis Portfolio", "l": "", "p": "Passcase Wallet con ID removible · cuero", "s": "Marrón", "c": "Billetera", "pr": 43, "img": "img/w-perry.jpg", "ag": true}, {"id": "imx4dna6vwjdr", "t": "Columbia Bifold Wallet", "l": "", "p": "Billetera bifold de piel (leather)", "s": "Brown", "c": "Billetera", "pr": 44, "img": "img/b-3f0d7ba3ac0e4012a939110985f8a842.jpg", "ag": true}];
+const GROUPS=[["Set de regalo","Sets de regalo"],["Fragrance mist","Fragrance mists"],["Body cream","Body creams"],["Body lotion","Body lotions"],["Body wash","Body wash"],["Body spray","Para él · Body sprays"],["Billetera","Para él · Billeteras"]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=v=>{v=+v||0;return "$"+(Number.isInteger(v)?v:v.toFixed(2))};
+const norm=t=>String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+let filt="",q="",cart={},over={},db=null,editing=location.hash==="#editar";
+try{cart=JSON.parse(localStorage.getItem("jabo-cart")||"{}")}catch(e){}
+const saveCart=()=>{try{localStorage.setItem("jabo-cart",JSON.stringify(cart))}catch(e){}};
+const okSrc=s=>typeof s==="string"&&(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s)||/^img\/[\w.-]+\.(jpe?g|png|webp)$/i.test(s)||/^\/_blob\/[\w-]+$/.test(s));
+const img=it=>{const o=over[it.id];return o&&okSrc(o)?o:it.img};
+const groups=()=>[...GROUPS,...[...new Set(DATA.map(d=>d.c))].filter(c=>c&&!GROUPS.some(g=>g[0]===c)).map(c=>[c,c])];
+function chips(){const have=new Set(DATA.map(d=>d.c));$("chips").innerHTML=[["","Todos"],...groups().filter(g=>have.has(g[0]))].map(([k,l])=>`<button type="button" class="chip" data-f="${esc(k)}" aria-pressed="${k===filt}">${esc(l)}</button>`).join("")}
+function card(it){const n=cart[it.id]||0;return `<article class="card${it.ag?" so":""}"><div class="ph"><img src="${esc(img(it))}" alt="${esc(it.t+" – "+it.p)}" loading="lazy" data-big="${esc(it.id)}">${it.l?`<span class="tag">${esc(it.l)}</span>`:""}${it.ag?`<span class="sob">Agotado</span>`:""}
+  <div class="etools"><label>Cambiar foto<input type="file" accept="image/*" data-rep="${esc(it.id)}"></label>${over[it.id]?`<button type="button" data-res="${esc(it.id)}">Original</button>`:""}</div></div>
+  <div class="body"><span class="ti">${esc(it.t)}</span><span class="pd">${esc(it.p)}${it.s?` · ${esc(it.s)}`:""}</span>
+  <div class="row"><span class="pr">${money(it.pr)}</span>${it.ag?`<span class="sot">Agotado</span>`:`<button type="button" class="add${n?" on":""}" data-add="${esc(it.id)}">${n?`En pedido · ${n}`:"Agregar"}</button>`}</div></div></article>`}
+function render(){
+  document.body.classList.toggle("edit",editing&&!!db);
+  const w=norm(q).split(/\s+/).filter(Boolean);
+  const vis=DATA.filter(d=>(!filt||d.c===filt)&&w.every(x=>norm([d.t,d.l,d.p,d.s,d.c].join(" ")).includes(x)));
+  $("list").innerHTML=vis.length?groups().map(([k,l])=>{const g=vis.filter(d=>d.c===k).sort((a,b)=>(a.ag?1:0)-(b.ag?1:0));return g.length?`<h2>${esc(l)} <small>${g.length}</small></h2><div class="grid">${g.map(card).join("")}</div>`:""}).join(""):`<p class="empty">No encontramos «${esc(q)}». Prueba con otra palabra.</p>`;
+  const n=Object.values(cart).reduce((a,b)=>a+b,0);$("fab").hidden=!n;$("fab").textContent=`Mi pedido · ${n}`;
+}
+function renderOrder(){const ids=Object.keys(cart).filter(id=>cart[id]>0&&DATA.some(d=>d.id===id));let t=0;
+  $("ol").innerHTML=ids.map(id=>{const d=DATA.find(x=>x.id===id),n=cart[id];t+=d.pr*n;return `<div class="oi"><span>${esc(d.t)}<br><span class="note">${esc(d.p)}${d.s?` · ${esc(d.s)}`:""}</span></span><span class="qt"><button type="button" data-dec="${esc(id)}" aria-label="Quitar uno">−</button>${n}<button type="button" data-inc="${esc(id)}" aria-label="Agregar uno">+</button></span><b>${money(d.pr*n)}</b></div>`}).join("")||'<p class="note">Tu pedido está vacío.</p>';
+  $("tot").textContent=money(t)}
+let tt;const toast=m=>{$("toast").textContent=m;clearTimeout(tt);tt=setTimeout(()=>$("toast").textContent="",2800)};
+$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filt=b.dataset.f;chips();render()});
+$("q").addEventListener("input",e=>{q=e.target.value;render()});
+$("list").addEventListener("click",e=>{
+  const a=e.target.closest("[data-add]");if(a){const id=a.dataset.add;if((DATA.find(d=>d.id===id)||{}).ag)return;cart[id]=(cart[id]||0)+1;saveCart();render();toast("Agregado a tu pedido");return}
+  const r=e.target.closest("[data-res]");if(r&&db){db.doc("photos/"+r.dataset.res).delete().then(()=>toast("Foto original restaurada")).catch(()=>toast("No se pudo restaurar"));return}
+  const im=e.target.closest("[data-big]");if(im&&!editing){$("bigImg").src=im.src;$("bigImg").alt=im.alt;try{$("big").showModal()}catch(x){}}
+});
+const MAXP=640;
+const blank=c=>{try{const d=c.getContext("2d").getImageData(0,0,c.width,c.height).data;let mn=255,mx=0;for(let i=0;i<d.length;i+=4*Math.max(1,Math.floor(d.length/4/4000))){const v=(d[i]+d[i+1]+d[i+2])/3;if(v<mn)mn=v;if(v>mx)mx=v;if(d[i+3]<10)return true}return mx-mn<8}catch(e){return false}};
+const toCanvas=(src,w,h)=>{const k=Math.min(1,MAXP/Math.max(w,h));let cw=w,ch=h,cur=src;
+  while(cw*k<cw/2&&cw>MAXP*2){const nw=Math.round(cw/2),nh=Math.round(ch/2),t=document.createElement("canvas");t.width=nw;t.height=nh;t.getContext("2d").drawImage(cur,0,0,nw,nh);cur=t;cw=nw;ch=nh}
+  const c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(cur,0,0,c.width,c.height);return c};
+const viaBitmap=async f=>{if(!window.createImageBitmap)return null;try{let b;try{b=await createImageBitmap(f,{imageOrientation:"from-image"})}catch(e){b=await createImageBitmap(f)}
+  const k=Math.min(1,MAXP/Math.max(b.width,b.height));let s=b;try{s=await createImageBitmap(f,{resizeWidth:Math.round(b.width*k),resizeHeight:Math.round(b.height*k),resizeQuality:"high",imageOrientation:"from-image"})}catch(e){}
+  const c=toCanvas(s,b.width,b.height);return blank(c)?null:c}catch(e){return null}};
+const viaImg=f=>new Promise(res=>{const u=URL.createObjectURL(f),i=new Image();i.onload=async()=>{try{if(i.decode)await i.decode()}catch(e){}setTimeout(()=>{const c=toCanvas(i,i.naturalWidth,i.naturalHeight);URL.revokeObjectURL(u);res(blank(c)?null:c)},60)};i.onerror=()=>{URL.revokeObjectURL(u);res(null)};i.src=u});
+const viaRaw=f=>new Promise(res=>{if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>700000)return res(null);const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>res(null);r.readAsDataURL(f)});
+const shrink=async f=>{let c=await viaImg(f);if(!c)c=await viaBitmap(f);if(c){const s=c.toDataURL("image/jpeg",.8);const t=new Image();await new Promise(r=>{t.onload=r;t.onerror=r;t.src=s});const k=document.createElement("canvas");k.width=t.naturalWidth||1;k.height=t.naturalHeight||1;k.getContext("2d").drawImage(t,0,0);if(!blank(k))return s}return await viaRaw(f)};
+$("list").addEventListener("change",async e=>{const inp=e.target.closest("[data-rep]");if(!inp||!db)return;const f=inp.files[0];inp.value="";if(!f)return;toast("Guardando foto…");
+  const src=await shrink(f);if(!src){toast("No se pudo procesar esa foto. Prueba con una captura de pantalla o una foto más pequeña.");return}
+  db.doc("photos/"+inp.dataset.rep).set({src,ts:Date.now()}).then(()=>toast("Foto cambiada")).catch(()=>toast("No tienes permiso para cambiar fotos"))});
+$("big").addEventListener("click",()=>$("big").close());
+$("fab").addEventListener("click",()=>{renderOrder();try{$("order").showModal()}catch(x){}});
+$("cls").addEventListener("click",()=>$("order").close());
+$("clr").addEventListener("click",()=>{cart={};saveCart();renderOrder();render()});
+$("ol").addEventListener("click",e=>{const i=e.target.closest("[data-inc]"),d=e.target.closest("[data-dec]");if(i)cart[i.dataset.inc]++;if(d){cart[d.dataset.dec]--;if(cart[d.dataset.dec]<=0)delete cart[d.dataset.dec]}saveCart();renderOrder();render()});
+$("cpy").addEventListener("click",async()=>{const ids=Object.keys(cart).filter(id=>cart[id]>0);if(!ids.length)return;let t=0;
+  const lines=ids.filter(id=>DATA.some(x=>x.id===id)).map(id=>{const d=DATA.find(x=>x.id===id);t+=d.pr*cart[id];return `• ${cart[id]} × ${d.t} – ${d.p}${d.s?" "+d.s:""} (${money(d.pr)})`});
+  const txt=`Hola JABO Beauty Shop, quiero pedir:\n${lines.join("\n")}\nTotal: ${money(t)}`;
+  try{await navigator.clipboard.writeText(txt);toast("Pedido copiado. Pégalo en tu mensaje.")}catch(x){toast("No se pudo copiar")}});
+window.addEventListener("hashchange",()=>{editing=location.hash==="#editar";render()});
+chips();render();
+{const sc=document.createElement("script");sc.src="data.js?v="+Date.now();sc.onload=()=>{if(Array.isArray(window.CATDATA)&&window.CATDATA.length){DATA=window.CATDATA.filter(d=>d&&typeof d.id==="string"&&okSrc(d.img));
+  for(const id of Object.keys(cart))if(!DATA.some(d=>d.id===id&&!d.ag))delete cart[id];saveCart();chips();render()}};document.head.appendChild(sc)}
+(async()=>{if(!(window.claude&&claude.use))return;try{db=await claude.use("db")}catch(e){db=null}if(!db)return;
+  try{db.collection("photos").onSnapshot(s=>{over={};s.forEach(d=>{const v=d.data();if(v&&v.src)over[d.id]=v.src});render()},()=>{})}catch(e){}
+  if(editing){$("estate").textContent="Los cambios se guardan solos. (versión 6)";render()}})();
+}
+</script>
+</body>
+</html>
