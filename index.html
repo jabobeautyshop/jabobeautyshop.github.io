@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta property="og:title" content="JABO Beauty Shop · Catálogo"><meta property="og:description" content="Bath & Body Works originales y billeteras de marca en Miami. Escríbenos para ordenar."><meta property="og:image" content="https://jabobeautyshop.com/thumb.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="logo.png">
+<meta property="og:title" content="JABO Beauty Shop · Catálogo"><meta property="og:description" content="Bath & Body Works originales y billeteras de marca. Escríbenos para ordenar."><meta property="og:image" content="https://jabobeautyshop.com/thumb.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="logo.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Catálogo JABO Beauty Shop</title><link rel="artifact-thumbnail" href="thumb.jpg">
@@ -67,7 +67,7 @@ dialog::backdrop{background:rgba(30,20,24,.6)}
 #big{width:auto;max-width:96vw;background:#000}
 .note{font-size:13px;color:var(--mute);margin:0}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#2a2224;color:#fbe3e8;padding:10px 16px;border-radius:12px;font-size:14px;z-index:9;max-width:90vw}.toast:empty{display:none}
-footer{text-align:center;color:var(--mute);font-size:13px;padding:32px 16px 100px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:32px 16px 100px;line-height:1.7}footer a{color:var(--rose);font-weight:600}
 .spark{color:var(--gold)}
 /* edición (solo dueña) */
 .edit .ph::after{content:"";position:absolute;inset:0;border:3px dashed var(--rose);border-radius:0;pointer-events:none}
@@ -93,7 +93,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:32px 16px 100p
 </div></div>
 
 <main class="band" style="padding-top:8px"><div class="wrap" id="list"></div></main>
-<footer><span class="spark">✦</span> Precios en dólares, sin impuestos. Disponibilidad sujeta a existencias.<br>JABO Beauty Shop · Just A Beauty Obsession</footer>
+<footer><span class="spark">✦</span> Precios en dólares, sin impuestos. Disponibilidad sujeta a existencias.<br>Pedidos y preguntas: <a href="mailto:info@jabobeautyshop.com">info@jabobeautyshop.com</a><br>JABO Beauty Shop · Just A Beauty Obsession</footer>
 
 <button class="fab" id="fab" hidden type="button"></button>
 <p class="toast" id="toast" aria-live="polite"></p>
@@ -102,8 +102,8 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:32px 16px 100p
   <h3>Mi pedido</h3>
   <div class="ol" id="ol"></div>
   <div class="tot"><span>Total</span><span id="tot"></span></div>
-  <p class="note">Copia tu pedido y envíanoslo por mensaje.</p>
-  <div class="btns"><button type="button" id="clr">Vaciar</button><button type="button" id="cls">Seguir viendo</button><button type="button" class="pri" id="cpy">Copiar pedido</button></div>
+  <p class="note">Envíanos tu pedido por correo, o cópialo y mándalo por mensaje.</p>
+  <div class="btns"><button type="button" id="clr">Vaciar</button><button type="button" id="cls">Seguir viendo</button><button type="button" id="cpy">Copiar pedido</button><button type="button" class="pri" id="mail">Enviar por correo</button></div>
 </div></dialog>
 <dialog id="big"><img id="bigImg" alt=""></dialog>
 
@@ -163,9 +163,13 @@ $("fab").addEventListener("click",()=>{renderOrder();try{$("order").showModal()}
 $("cls").addEventListener("click",()=>$("order").close());
 $("clr").addEventListener("click",()=>{cart={};saveCart();renderOrder();render()});
 $("ol").addEventListener("click",e=>{const i=e.target.closest("[data-inc]"),d=e.target.closest("[data-dec]");if(i)cart[i.dataset.inc]++;if(d){cart[d.dataset.dec]--;if(cart[d.dataset.dec]<=0)delete cart[d.dataset.dec]}saveCart();renderOrder();render()});
-$("cpy").addEventListener("click",async()=>{const ids=Object.keys(cart).filter(id=>cart[id]>0);if(!ids.length)return;let t=0;
-  const lines=ids.filter(id=>DATA.some(x=>x.id===id)).map(id=>{const d=DATA.find(x=>x.id===id);t+=d.pr*cart[id];return `• ${cart[id]} × ${d.t} – ${d.p}${d.s?" "+d.s:""} (${money(d.pr)})`});
-  const txt=`Hola JABO Beauty Shop, quiero pedir:\n${lines.join("\n")}\nTotal: ${money(t)}`;
+function orderText(){const ids=Object.keys(cart).filter(id=>cart[id]>0&&DATA.some(x=>x.id===id));if(!ids.length)return "";let t=0;
+  const lines=ids.map(id=>{const d=DATA.find(x=>x.id===id);t+=d.pr*cart[id];return `• ${cart[id]} × ${d.t} – ${d.p}${d.s?" "+d.s:""} (${money(d.pr)})`});
+  return `Hola JABO Beauty Shop, quiero pedir:\n${lines.join("\n")}\nTotal: ${money(t)}`}
+$("mail").addEventListener("click",()=>{const txt=orderText();if(!txt)return;
+  const href="mailto:info@jabobeautyshop.com?subject="+encodeURIComponent("Pedido JABO Beauty Shop")+"&body="+encodeURIComponent(txt+"\n\nMi nombre:\nMi teléfono:\n");
+  const a=document.createElement("a");a.href=href;a.target="_top";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()});
+$("cpy").addEventListener("click",async()=>{const txt=orderText();if(!txt)return;
   try{await navigator.clipboard.writeText(txt);toast("Pedido copiado. Pégalo en tu mensaje.")}catch(x){toast("No se pudo copiar")}});
 window.addEventListener("hashchange",()=>{editing=location.hash==="#editar";render()});
 chips();render();
