@@ -148,6 +148,11 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:32px 16px 100p
     <h3>¡Pedido recibido!</h3>
     <p class="note">Tu número de pedido</p><b id="okNum"></b>
     <p style="margin:0" id="okMsg"></p>
+    <p class="note" id="okSt"></p>
+    <div id="okWarn" hidden style="display:none;gap:8px">
+      <p class="err" style="margin:0">No pudimos confirmar el envío por internet. Para asegurarte, mándanoslo también por correo o cópialo y envíalo por mensaje:</p>
+      <div class="btns" style="justify-content:center"><button type="button" id="wCpy">Copiar pedido</button><button type="button" id="wMail">Enviar por correo</button></div>
+    </div>
     <div class="btns" style="justify-content:center"><button type="button" class="pri" id="okClose">Listo</button></div>
   </div>
   <div class="st" id="failBox" hidden style="display:grid;gap:10px">
@@ -243,11 +248,24 @@ $("ck").addEventListener("submit",async e=>{e.preventDefault();const f=F();if(f.
     _subject:`🛍️ Nuevo pedido ${no} · ${f.nombre} · ${money(t)}`,_template:"table",_captcha:"false"};
   if(f.email){body._replyto=f.email;body.email=f.email;body._autoresponse=`¡Gracias por tu pedido en JABO Beauty Shop! 💕 Tu número de pedido es ${no}. Total: ${money(t)}. Te escribiremos por WhatsApp para confirmar disponibilidad, entrega y pago (${f.pago.toLowerCase()}).`}
   lastMail=fullText(no,f);
-  $("send").disabled=true;$("send").textContent="Enviando…";
-  let ok=false;try{const r=await fetch("https://formsubmit.co/ajax/"+ORDER_TO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));ok=r.ok&&String(j.success)==="true"}catch(x){ok=false}
-  $("send").disabled=false;$("send").textContent="Enviar pedido";
-  if(ok){$("okNum").textContent=no;$("okMsg").textContent=`Te escribiremos por WhatsApp al ${f.telefono} para confirmar disponibilidad y la entrega.`+(f.pago==="Transferencia bancaria"?" Ahí te enviamos los datos para la transferencia.":" Pagas en efectivo al recibir tu pedido.");
-    cart={};saveCart();render();view("ok")}else view("fail")});
+  cart={};saveCart();render();renderOrder();
+  $("okNum").textContent=no;$("okMsg").textContent=`Te escribiremos por WhatsApp al ${f.telefono} para confirmar disponibilidad y la entrega.`+(f.pago==="Transferencia bancaria"?" Ahí te enviamos los datos para la transferencia.":" Pagas en efectivo al recibir tu pedido.");
+  $("okWarn").hidden=true;$("okWarn").style.display="none";$("okSt").textContent="Enviando tu pedido a JABO…";
+  view("ok");toast("Pedido "+no+" enviado 💕");
+  const pend=queueAdd(no,body,lastMail);
+  sendOrder(body).then(ok=>{if(ok){queueDel(no);if($("okNum").textContent===no)$("okSt").textContent="✓ Pedido recibido por JABO Beauty Shop"}
+    else if($("okNum").textContent===no){$("okSt").textContent="";$("okWarn").hidden=false;$("okWarn").style.display="grid"}})});
+async function sendOrder(body){for(let i=0;i<2;i++){const c=new AbortController(),tm=setTimeout(()=>c.abort(),15000);
+  try{const r=await fetch("https://formsubmit.co/ajax/"+ORDER_TO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body),signal:c.signal,keepalive:true});
+    clearTimeout(tm);const j=await r.json().catch(()=>({}));if(r.ok&&String(j.success)==="true")return true}catch(x){clearTimeout(tm)}
+  await new Promise(r=>setTimeout(r,1500))}return false}
+function queueGet(){try{return JSON.parse(localStorage.getItem("jabo-pend")||"[]")}catch(e){return []}}
+function queueSet(q){try{localStorage.setItem("jabo-pend",JSON.stringify(q.slice(-10)))}catch(e){}}
+function queueAdd(no,body,txt){const q=queueGet().filter(x=>x.no!==no);q.push({no,body,txt,at:Date.now()});queueSet(q)}
+function queueDel(no){queueSet(queueGet().filter(x=>x.no!==no))}
+setTimeout(()=>{for(const x of queueGet()){if(Date.now()-x.at>7*864e5){queueDel(x.no);continue}if(Date.now()-x.at<120000)continue;sendOrder(x.body).then(ok=>{if(ok)queueDel(x.no)})}},3000);
+$("wMail").addEventListener("click",()=>$("fMail").click());
+$("wCpy").addEventListener("click",()=>$("fCpy").click());
 $("okClose").addEventListener("click",()=>{$("order").close();view("cart")});
 $("fMail").addEventListener("click",()=>{if(!lastMail)return;const href="mailto:"+ORDER_TO+"?subject="+encodeURIComponent("Pedido JABO Beauty Shop")+"&body="+encodeURIComponent(lastMail);
   const a=document.createElement("a");a.href=href;a.target="_top";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()});
