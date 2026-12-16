@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta property="og:title" content="JABO Beauty Shop · Catálogo"><meta property="og:description" content="Bath & Body Works originales y billeteras de marca. Escríbenos para ordenar."><meta property="og:image" content="https://jabobeautyshop.com/thumb.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="logo.png">
+<meta property="og:title" content="JABO Beauty Shop · Catálogo"><meta property="og:description" content="Bath & Body Works originales y billeteras de marca. Haz tu pedido en línea."><meta property="og:image" content="https://jabobeautyshop.com/thumb.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="logo.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Catálogo JABO Beauty Shop</title><link rel="artifact-thumbnail" href="thumb.jpg">
@@ -71,6 +71,20 @@ dialog::backdrop{background:rgba(30,20,24,.6)}
 .gc{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.9);color:#2a2224;font-size:12px;padding:2px 9px;border-radius:999px;pointer-events:none}
 #big{width:min(94vw,640px);max-width:96vw;background:#fff;overflow:hidden}
 .note{font-size:13px;color:var(--mute);margin:0}
+.ck{display:grid;gap:10px}.ck[hidden],.st[hidden],.cart[hidden]{display:none}
+.ck label{display:grid;gap:4px;font-size:14px;font-weight:500}
+.ck label span{font-weight:400;color:var(--mute);font-size:12px}
+.ck input:not([type=radio]):not([type=checkbox]),.ck select,.ck textarea{width:100%;font:16px Jost,sans-serif;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.ck textarea{min-height:64px;resize:vertical}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts label{display:flex;align-items:center;gap:8px;flex:1 1 140px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-weight:400}
+.opts input{accent-color:var(--rose);width:18px;height:18px}
+.chk{display:flex!important;grid-template-columns:none;align-items:center;gap:8px;font-weight:400!important}.chk input{accent-color:var(--rose);width:18px;height:18px}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sum{background:var(--blush);border-radius:12px;padding:10px 12px;font-size:14px}
+.err{color:#b3261e;font-size:13px;margin:0}
+.ok{text-align:center;display:grid;gap:10px;padding:8px 0}.ok b{font:600 22px Jost,sans-serif;color:var(--rose);letter-spacing:.04em}
+.dl{overflow:auto;max-height:86vh}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#2a2224;color:#fbe3e8;padding:10px 16px;border-radius:12px;font-size:14px;z-index:9;max-width:90vw}.toast:empty{display:none}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:32px 16px 100px;line-height:1.7}footer a{color:var(--rose);font-weight:600}
 .spark{color:var(--gold)}
@@ -98,7 +112,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:32px 16px 100p
 </div></div>
 
 <main class="band" style="padding-top:8px"><div class="wrap" id="list"></div></main>
-<footer><span class="spark">✦</span> Precios en dólares, sin impuestos. Disponibilidad sujeta a existencias.<br>Pedidos y preguntas: <a href="mailto:info@jabobeautyshop.com">info@jabobeautyshop.com</a><br>JABO Beauty Shop · Just A Beauty Obsession</footer>
+<footer><span class="spark">✦</span> Precios en dólares, sin impuestos. Disponibilidad sujeta a existencias.<br>Haz tu pedido desde «Mi pedido» · Pago por transferencia o efectivo<br>Preguntas: <a href="mailto:info@jabobeautyshop.com">info@jabobeautyshop.com</a><br>JABO Beauty Shop · Just A Beauty Obsession</footer>
 
 <button class="fab" id="fab" hidden type="button"></button>
 <p class="toast" id="toast" aria-live="polite"></p>
@@ -107,8 +121,39 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:32px 16px 100p
   <h3>Mi pedido</h3>
   <div class="ol" id="ol"></div>
   <div class="tot"><span>Total</span><span id="tot"></span></div>
-  <p class="note">Envíanos tu pedido por correo, o cópialo y mándalo por mensaje.</p>
-  <div class="btns"><button type="button" id="clr">Vaciar</button><button type="button" id="cls">Seguir viendo</button><button type="button" id="cpy">Copiar pedido</button><button type="button" class="pri" id="mail">Enviar por correo</button></div>
+  <div class="cart" id="cartBtns">
+  <p class="note">Toca «Hacer pedido», llena tus datos y nos llega al instante. Pagas por transferencia bancaria o en efectivo.</p>
+  <div class="btns" style="margin-top:10px"><button type="button" id="clr">Vaciar</button><button type="button" id="cls">Seguir viendo</button><button type="button" id="cpy">Copiar pedido</button><button type="button" class="pri" id="go">Hacer pedido</button></div>
+  </div>
+  <form class="ck" id="ck" hidden novalidate>
+    <label>Nombre completo<input name="nombre" autocomplete="name" required maxlength="80"></label>
+    <label>WhatsApp o teléfono<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30" placeholder="+505 ..."></label>
+    <label>Correo <span>(opcional, para enviarte la confirmación)</span><input name="email" type="email" autocomplete="email" maxlength="100"></label>
+    <label>Ciudad / departamento<input name="ciudad" autocomplete="address-level2" required maxlength="60"></label>
+    <div><b style="font-size:14px;font-weight:500">Entrega</b><div class="opts" style="margin-top:4px">
+      <label><input type="radio" name="entrega" value="Envío a domicilio" checked>Envío a domicilio</label>
+      <label><input type="radio" name="entrega" value="Retiro / punto de encuentro">Retiro / punto de encuentro</label></div></div>
+    <label id="dirL">Dirección o punto de referencia<textarea name="direccion" autocomplete="street-address" maxlength="300"></textarea></label>
+    <div><b style="font-size:14px;font-weight:500">Forma de pago</b><div class="opts" style="margin-top:4px">
+      <label><input type="radio" name="pago" value="Transferencia bancaria" checked>Transferencia bancaria</label>
+      <label><input type="radio" name="pago" value="Efectivo">Efectivo</label></div></div>
+    <label class="chk"><input type="checkbox" name="primera">Es mi primera compra en JABO</label>
+    <label>Comentarios <span>(opcional)</span><textarea name="comentarios" maxlength="500"></textarea></label>
+    <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="err" id="err" aria-live="polite"></p>
+    <div class="btns"><button type="button" id="back">Volver</button><button type="submit" class="pri" id="send">Enviar pedido</button></div>
+  </form>
+  <div class="st ok" id="okBox" hidden>
+    <p style="margin:0;font-size:28px">💕</p>
+    <h3>¡Pedido recibido!</h3>
+    <p class="note">Tu número de pedido</p><b id="okNum"></b>
+    <p style="margin:0" id="okMsg"></p>
+    <div class="btns" style="justify-content:center"><button type="button" class="pri" id="okClose">Listo</button></div>
+  </div>
+  <div class="st" id="failBox" hidden style="display:grid;gap:10px">
+    <p style="margin:0">No pudimos enviar tu pedido automáticamente. Envíanoslo por correo con un toque (ya va con todos tus datos):</p>
+    <div class="btns"><button type="button" id="fCpy">Copiar pedido</button><button type="button" class="pri" id="fMail">Enviar por correo</button></div>
+  </div>
 </div></dialog>
 <dialog id="big"><div class="gal" id="gal"></div><span class="gn" id="gn"></span><button type="button" class="ga l" id="gp" aria-label="Foto anterior">‹</button><button type="button" class="ga r" id="gnx" aria-label="Foto siguiente">›</button><button type="button" class="gx" id="gx" aria-label="Cerrar">×</button></dialog>
 
@@ -166,16 +211,47 @@ const shrink=async f=>{let c=await viaImg(f);if(!c)c=await viaBitmap(f);if(c){co
 $("list").addEventListener("change",async e=>{const inp=e.target.closest("[data-rep]");if(!inp||!db)return;const f=inp.files[0];inp.value="";if(!f)return;toast("Guardando foto…");
   const src=await shrink(f);if(!src){toast("No se pudo procesar esa foto. Prueba con una captura de pantalla o una foto más pequeña.");return}
   db.doc("photos/"+inp.dataset.rep).set({src,ts:Date.now()}).then(()=>toast("Foto cambiada")).catch(()=>toast("No tienes permiso para cambiar fotos"))});
-$("fab").addEventListener("click",()=>{renderOrder();try{$("order").showModal()}catch(x){}});
+$("fab").addEventListener("click",()=>{renderOrder();view("cart");try{$("order").showModal()}catch(x){}});
 $("cls").addEventListener("click",()=>$("order").close());
 $("clr").addEventListener("click",()=>{cart={};saveCart();renderOrder();render()});
 $("ol").addEventListener("click",e=>{const i=e.target.closest("[data-inc]"),d=e.target.closest("[data-dec]");if(i)cart[i.dataset.inc]++;if(d){cart[d.dataset.dec]--;if(cart[d.dataset.dec]<=0)delete cart[d.dataset.dec]}saveCart();renderOrder();render()});
 function orderText(){const ids=Object.keys(cart).filter(id=>cart[id]>0&&DATA.some(x=>x.id===id));if(!ids.length)return "";let t=0;
   const lines=ids.map(id=>{const d=DATA.find(x=>x.id===id);t+=d.pr*cart[id];return `• ${cart[id]} × ${d.t} – ${d.p}${d.s?" "+d.s:""} (${money(d.pr)})`});
   return `Hola JABO Beauty Shop, quiero pedir:\n${lines.join("\n")}\nTotal: ${money(t)}`}
-$("mail").addEventListener("click",()=>{const txt=orderText();if(!txt)return;
-  const href="mailto:info@jabobeautyshop.com?subject="+encodeURIComponent("Pedido JABO Beauty Shop")+"&body="+encodeURIComponent(txt+"\n\nMi nombre:\nMi teléfono:\n");
+const ORDER_TO="info@jabobeautyshop.com";
+const view=v=>{$("cartBtns").hidden=v!=="cart";$("ck").hidden=v!=="form";$("okBox").hidden=v!=="ok";$("failBox").hidden=v!=="fail";$("failBox").style.display=v==="fail"?"grid":"none";
+  const showCart=v==="cart"||v==="form";$("ol").style.display=showCart?"":"none";document.querySelector("#order .tot").style.display=showCart?"":"none";
+  document.querySelector("#order h3").textContent=v==="form"?"Tus datos":"Mi pedido"};
+const orderNo=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return "J"+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+"-"+Math.random().toString(36).slice(2,6).toUpperCase()};
+const F=()=>Object.fromEntries(new FormData($("ck")));
+try{const sv=JSON.parse(localStorage.getItem("jabo-cliente")||"{}");for(const k of ["nombre","telefono","email","ciudad","direccion"])if(sv[k]&&$("ck").elements[k])$("ck").elements[k].value=sv[k]}catch(e){}
+const dirToggle=()=>{const dom=F().entrega==="Envío a domicilio";$("dirL").firstChild.textContent=dom?"Dirección o punto de referencia":"Punto de encuentro preferido (opcional)"};
+$("ck").addEventListener("change",dirToggle);dirToggle();
+$("go").addEventListener("click",()=>{if(!orderText())return;view("form");$("err").textContent="";$("ck").elements.nombre.focus()});
+$("back").addEventListener("click",()=>view("cart"));
+let lastMail="";
+function fullText(no,f){return `Pedido ${no}\n\n${orderText()}\n\nNombre: ${f.nombre}\nWhatsApp/teléfono: ${f.telefono}${f.email?"\nCorreo: "+f.email:""}\nCiudad: ${f.ciudad}\nEntrega: ${f.entrega}${f.direccion?"\nDirección/referencia: "+f.direccion:""}\nPago: ${f.pago}${f.primera?"\nPrimera compra: sí":""}${f.comentarios?"\nComentarios: "+f.comentarios:""}`}
+$("ck").addEventListener("submit",async e=>{e.preventDefault();const f=F();if(f._honey)return;
+  const miss=[];if(!f.nombre.trim())miss.push("nombre");if(!f.telefono.trim()||f.telefono.replace(/\D/g,"").length<7)miss.push("WhatsApp o teléfono");if(!f.ciudad.trim())miss.push("ciudad");
+  if(f.entrega==="Envío a domicilio"&&!f.direccion.trim())miss.push("dirección");
+  if(f.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email))miss.push("correo válido");
+  if(miss.length){$("err").textContent="Falta: "+miss.join(", ")+".";return}
+  try{localStorage.setItem("jabo-cliente",JSON.stringify({nombre:f.nombre,telefono:f.telefono,email:f.email,ciudad:f.ciudad,direccion:f.direccion}))}catch(x){}
+  const no=orderNo(),ids=Object.keys(cart).filter(id=>cart[id]>0&&DATA.some(x=>x.id===id));let t=0;
+  const prods=ids.map(id=>{const d=DATA.find(x=>x.id===id);t+=d.pr*cart[id];return `${cart[id]} × ${d.t} – ${d.p}${d.s?" "+d.s:""} (${money(d.pr)} c/u = ${money(d.pr*cart[id])})`}).join("\n");
+  const body={"Pedido":no,"Nombre":f.nombre,"WhatsApp / teléfono":f.telefono,"Correo":f.email||"—","Ciudad":f.ciudad,"Entrega":f.entrega,"Dirección / referencia":f.direccion||"—","Forma de pago":f.pago,"Primera compra":f.primera?"Sí (15% OFF)":"No","Productos":prods,"Total":money(t),"Comentarios":f.comentarios||"—",
+    _subject:`🛍️ Nuevo pedido ${no} · ${f.nombre} · ${money(t)}`,_template:"table",_captcha:"false"};
+  if(f.email){body._replyto=f.email;body.email=f.email;body._autoresponse=`¡Gracias por tu pedido en JABO Beauty Shop! 💕 Tu número de pedido es ${no}. Total: ${money(t)}. Te escribiremos por WhatsApp para confirmar disponibilidad, entrega y pago (${f.pago.toLowerCase()}).`}
+  lastMail=fullText(no,f);
+  $("send").disabled=true;$("send").textContent="Enviando…";
+  let ok=false;try{const r=await fetch("https://formsubmit.co/ajax/"+ORDER_TO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));ok=r.ok&&String(j.success)==="true"}catch(x){ok=false}
+  $("send").disabled=false;$("send").textContent="Enviar pedido";
+  if(ok){$("okNum").textContent=no;$("okMsg").textContent=`Te escribiremos por WhatsApp al ${f.telefono} para confirmar disponibilidad y la entrega.`+(f.pago==="Transferencia bancaria"?" Ahí te enviamos los datos para la transferencia.":" Pagas en efectivo al recibir tu pedido.");
+    cart={};saveCart();render();view("ok")}else view("fail")});
+$("okClose").addEventListener("click",()=>{$("order").close();view("cart")});
+$("fMail").addEventListener("click",()=>{if(!lastMail)return;const href="mailto:"+ORDER_TO+"?subject="+encodeURIComponent("Pedido JABO Beauty Shop")+"&body="+encodeURIComponent(lastMail);
   const a=document.createElement("a");a.href=href;a.target="_top";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()});
+$("fCpy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(lastMail);toast("Pedido copiado. Pégalo en tu mensaje.")}catch(x){toast("No se pudo copiar")}});
 $("cpy").addEventListener("click",async()=>{const txt=orderText();if(!txt)return;
   try{await navigator.clipboard.writeText(txt);toast("Pedido copiado. Pégalo en tu mensaje.")}catch(x){toast("No se pudo copiar")}});
 window.addEventListener("hashchange",()=>{editing=location.hash==="#editar";render()});
