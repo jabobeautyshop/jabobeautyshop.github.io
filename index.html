@@ -244,7 +244,7 @@ $("ck").addEventListener("submit",async e=>{e.preventDefault();const f=F();if(f.
   try{localStorage.setItem("jabo-cliente",JSON.stringify({nombre:f.nombre,telefono:f.telefono,email:f.email,ciudad:f.ciudad,direccion:f.direccion}))}catch(x){}
   const no=orderNo(),ids=Object.keys(cart).filter(id=>cart[id]>0&&DATA.some(x=>x.id===id));let t=0;
   const prods=ids.map(id=>{const d=DATA.find(x=>x.id===id);t+=d.pr*cart[id];return `• ${cart[id]} × ${d.t} – ${d.p}${d.s?" "+d.s:""} (${money(d.pr)} c/u = ${money(d.pr*cart[id])})`}).join("   ");
-  const body={"Pedido":no,"Nombre":f.nombre,"WhatsApp / teléfono":f.telefono,"Correo":f.email||"—","Ciudad":f.ciudad,"Entrega":f.entrega,"Dirección / referencia":f.direccion||"—","Forma de pago":f.pago,"Primera compra":f.primera?"Sí (15% OFF)":"No","Productos":prods,"Total":money(t),"Cantidad de productos":String(ids.reduce((a,id)=>a+cart[id],0)),"Comentarios":f.comentarios||"—",
+  const body={"Pedido":no,"Nombre":f.nombre,"WhatsApp / teléfono":f.telefono,"Correo":f.email||"—","Ciudad":f.ciudad,"Entrega":f.entrega,"Dirección / referencia":f.direccion||"—","Forma de pago":f.pago,"Primera compra":f.primera?"Sí (15% OFF)":"No","Productos":prods,"Total":money(t),"Códigos":ids.map(id=>id+"x"+cart[id]).join(","),"Cantidad de productos":String(ids.reduce((a,id)=>a+cart[id],0)),"Comentarios":f.comentarios||"—",
     _subject:`🛍️ Nuevo pedido ${no} · ${f.nombre} · ${money(t)}`,_template:"table",_captcha:"false"};
   if(f.email){body._replyto=f.email;body.email=f.email;body._autoresponse=`¡Gracias por tu pedido en JABO Beauty Shop! 💕 Tu número de pedido es ${no}. Total: ${money(t)}. Te escribiremos por WhatsApp para confirmar disponibilidad, entrega y pago (${f.pago.toLowerCase()}).`}
   lastMail=fullText(no,f);
