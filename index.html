@@ -19,9 +19,12 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-header.lid{background:radial-gradient(120% 90% at 50% 40%,#f8ebe5,#f1dcd3);text-align:center;border-bottom:1px solid #ead3c8;padding-top:clamp(8px,2vw,20px);padding-bottom:clamp(14px,2.5vw,28px)}
-header img{width:min(100%,640px);height:auto;aspect-ratio:3/2;object-fit:cover;display:block;margin:0 auto;-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent);mask-image:radial-gradient(closest-side,#000 78%,transparent)}
-@media(min-width:700px){header img{width:auto;height:clamp(300px,34vw,420px)}}
+header.lid{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(160deg,#f8ebe5,#f3e0d8 55%,#f6e6df);color:#3b2219;text-align:center;border-bottom:1px solid #ead3c8;padding-top:clamp(18px,3vw,34px);padding-bottom:clamp(22px,3.5vw,40px)}
+.lid .flor{position:absolute;left:0;top:0;width:clamp(110px,21vw,300px);z-index:-1;pointer-events:none}
+.lid .cinta{position:absolute;right:0;bottom:0;width:clamp(170px,33vw,500px);z-index:-1;pointer-events:none}
+.lid .jm{display:block;height:clamp(118px,15vw,190px);width:auto;margin:0 auto}
+.lid .wm{display:block;width:min(76vw,420px);height:auto;margin:2px auto 0}
+@media(max-width:600px){.lid .cinta{width:120px}.lid .flor{width:96px}}
 header p{margin:2px auto 0;max-width:46ch;color:#7d5a49;font:italic 500 20px/1.35 "Cormorant Garamond",serif}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
 .bar .wrap{display:grid;gap:10px}
@@ -101,7 +104,9 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:32px 16px 100p
 <body>
 <div class="ebar" id="ebar">Modo edición de fotos: toca «Cambiar foto» en cualquier producto. <span id="estate"></span></div>
 <header class="band lid"><div class="wrap">
-  <img src="banner.jpg" alt="JABO Beauty Shop – Just A Beauty Obsession">
+  <img class="flor" src="flor.webp" alt=""><img class="cinta" src="cinta.webp" alt="">
+  <img class="jm" src="logo-J.webp" alt="">
+  <img class="wm" src="logo-texto.webp" alt="JABO Beauty Shop – Just A Beauty Obsession">
   <p>Fragancias, cremas y regalos de Bath &amp; Body Works, y billeteras de marca. Productos originales y disponibles ahora.</p>
 </div></header>
 
