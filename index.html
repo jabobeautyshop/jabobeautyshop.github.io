@@ -88,7 +88,9 @@ dialog::backdrop{background:rgba(30,20,24,.6)}
 .ok{text-align:center;display:grid;gap:10px;padding:8px 0}.ok b{font:600 22px Jost,sans-serif;color:var(--rose);letter-spacing:.04em}
 .dl{overflow:auto;max-height:86vh}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#3b2219;color:#f6e5de;padding:10px 16px;border-radius:12px;font-size:14px;z-index:9;max-width:90vw}.toast:empty{display:none}
-footer{text-align:center;color:var(--mute);font-size:13px;padding:32px 16px 100px;line-height:1.7}footer a{color:var(--rose);font-weight:600}
+footer{text-align:center;color:#3b2219;font-size:13px;padding:32px 16px 100px;line-height:1.7;background:#e9d6c5;border-top:1px solid #9c857a;margin-top:36px}footer a{color:#3b2219;font-weight:600;text-decoration-color:#9c857a}
+.grp.men{background:#e9d6c5;border-radius:20px;padding:2px 16px 18px;margin:30px -16px 0}.grp.men h2{color:#3b2219;margin-top:16px}.grp.men h2 small{color:#3b2219}.grp.men .card{border-color:#d6c1b0}
+h2::after{content:"";flex:1;height:1px;background:#9c857a;opacity:.45;align-self:center;margin-left:6px}
 .spark{color:var(--gold)}
 /* edición (solo dueña) */
 .edit .ph::after{content:"";position:absolute;inset:0;border:3px dashed var(--rose);border-radius:0;pointer-events:none}
@@ -190,7 +192,7 @@ function render(){
   document.body.classList.toggle("edit",editing&&!!db);
   const w=norm(q).split(/\s+/).filter(Boolean);
   const vis=DATA.filter(d=>(!filt||d.c===filt)&&w.every(x=>norm([d.t,d.l,d.p,d.s,d.c].join(" ")).includes(x)));
-  $("list").innerHTML=vis.length?groups().map(([k,l])=>{const g=vis.filter(d=>d.c===k).sort((a,b)=>(a.ag?1:0)-(b.ag?1:0));return g.length?`<h2>${esc(l)} <small>${g.length}</small></h2><div class="grid">${g.map(card).join("")}</div>`:""}).join(""):`<p class="empty">No encontramos «${esc(q)}». Prueba con otra palabra.</p>`;
+  $("list").innerHTML=vis.length?groups().map(([k,l])=>{const g=vis.filter(d=>d.c===k).sort((a,b)=>(a.ag?1:0)-(b.ag?1:0));return g.length?`<section class="grp${/^Para él/.test(l)?" men":""}"><h2>${esc(l)} <small>${g.length}</small></h2><div class="grid">${g.map(card).join("")}</div></section>`:""}).join(""):`<p class="empty">No encontramos «${esc(q)}». Prueba con otra palabra.</p>`;
   const n=Object.values(cart).reduce((a,b)=>a+b,0);$("fab").hidden=!n;$("fab").textContent=`Mi pedido · ${n}`;
 }
 function renderOrder(){const ids=Object.keys(cart).filter(id=>cart[id]>0&&DATA.some(d=>d.id===id));let t=0;
